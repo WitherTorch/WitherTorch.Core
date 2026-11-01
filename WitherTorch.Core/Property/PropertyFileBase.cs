@@ -271,7 +271,7 @@ public abstract class PropertyFileBase<TValue> : IPropertyFile
         Stream? stream = _blockingStream;
         if (stream is not null)
         {
-            stream.Position = 0;
+            stream.SetLength(0);
             result = stream;
             needDispose = false;
             return true;
