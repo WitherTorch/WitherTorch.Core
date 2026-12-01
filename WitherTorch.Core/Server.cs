@@ -365,7 +365,7 @@ public abstract partial class Server : IDisposable
         List<IPersistentTag> list = _tagList;
         lock (list)
         {
-            int count = 0;
+            int count = list.Count;
             if (count <= 0)
                 return Array.Empty<IPersistentTag>();
             return list.ToArray();
@@ -388,7 +388,7 @@ public abstract partial class Server : IDisposable
         int resultCount = 0;
         lock (list)
         {
-            int count = 0;
+            int count = list.Count;
             if (count <= 0)
                 return Array.Empty<IPersistentTag>();
             buffer = pool.Rent(count);
@@ -438,7 +438,7 @@ public abstract partial class Server : IDisposable
         int resultCount = 0;
         lock (list)
         {
-            int count = 0;
+            int count = list.Count;
             if (count <= 0)
                 return Array.Empty<IPersistentTag>();
             buffer = pool.Rent(count);
