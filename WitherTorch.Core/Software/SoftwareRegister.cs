@@ -169,30 +169,63 @@ public static class SoftwareRegister
         if (softwareId.Contains('_'))
             return softwareId;
 
-        int upperCaseCount = 0;
-        foreach (char c in softwareId)
+        int length = softwareId.Length;
+        if (length <= 0)
+            return string.Empty;
+        if (length == 1)
         {
-            if (char.IsUpper(c))
-                upperCaseCount++;
-        }
-
-        string result = new string(' ', softwareId.Length + upperCaseCount);
-        fixed (char* ptr = result)
-        {
-            char* iterator = ptr;
-            foreach (char c in softwareId)
+            fixed (char* ptr = softwareId)
             {
+                char c = *ptr;
                 if (char.IsUpper(c))
-                {
-                    if (iterator != ptr)
-                        *iterator++ = '_';
-                    *iterator++ = char.ToLower(c);
-                }
-                else
-                    *iterator++ = c;
+                    return char.ToLower(c).ToString();
             }
+            return softwareId;
         }
+        else
+        {
+            bool startWithUpperCase;
+            int upperCaseCount = 0;
+            fixed (char* ptr = softwareId)
+            {
+                startWithUpperCase = char.IsUpper(*ptr);
+                int i = 1;
+                do
+                {
+                    char c = ptr[i];
+                    if (char.IsUpper(c))
+                        upperCaseCount++;
+                } while (++i < length);
+            }
 
-        return result;
+            if (!startWithUpperCase && upperCaseCount <= 0)
+                return softwareId;
+
+            string result = new string(' ', softwareId.Length + upperCaseCount);
+            fixed (char* ptr = result)
+            {
+                char* iterator = ptr;
+                fixed (char* ptr2 = softwareId)
+                {
+                    char c = *ptr2;
+                    *iterator++ = startWithUpperCase ? char.ToLower(c) : c;
+
+                    int i = 1;
+                    do
+                    {
+                        c = ptr2[i];
+                        if (char.IsUpper(c))
+                        {
+                            *iterator++ = '_';
+                            *iterator++ = char.ToLower(c);
+                        }
+                        else
+                            *iterator++ = c;
+                    } while (++i < length);
+                }
+            }
+
+            return result;
+        }
     }
 }
