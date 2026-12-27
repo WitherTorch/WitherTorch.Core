@@ -96,6 +96,7 @@ public abstract partial class Server : IDisposable
     protected Server(string serverDirectory)
     {
         _serverDirectory = serverDirectory;
+        _name = GetDefaultServerNameCore(serverDirectory);
     }
 
     /// <summary>
