@@ -84,7 +84,7 @@ public abstract partial class Server : IDisposable
     public JsonPropertyFile ServerInfoJson
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _serverInfoJson ??= new JsonPropertyFile(ServerDirectory, PropertyFileMode.Blocked);
+        get => _serverInfoJson ??= new JsonPropertyFile(Path.Combine(ServerDirectory, "./server_info.json"), PropertyFileMode.Blocked);
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         protected set => _serverInfoJson = value;
     }
