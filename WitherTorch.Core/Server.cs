@@ -21,7 +21,7 @@ public abstract partial class Server : IDisposable
     private readonly string _serverDirectory;
 
     private JsonPropertyFile? _serverInfoJson = null;
-    private string _name = string.Empty;
+    private string? _name = null;
 
     /// <summary>
     /// 當伺服器的名稱改變時觸發
@@ -41,10 +41,20 @@ public abstract partial class Server : IDisposable
     /// <summary>
     /// 伺服器名稱
     /// </summary>
+    [AllowNull]
     public string ServerName
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => _name;
+        get
+        {
+            string? result = _name;
+            if (string.IsNullOrEmpty(result))
+            {
+                result = GetDefaultServerNameCore(Path.GetFullPath(_serverDirectory));
+                _name = result;
+            }
+            return result!;
+        }
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set
         {
@@ -96,7 +106,6 @@ public abstract partial class Server : IDisposable
     protected Server(string serverDirectory)
     {
         _serverDirectory = serverDirectory;
-        _name = GetDefaultServerNameCore(serverDirectory);
     }
 
     /// <summary>

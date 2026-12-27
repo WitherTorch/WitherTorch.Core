@@ -84,7 +84,7 @@ partial class Server
             try
             {
                 server._serverInfoJson = serverInfoJson;
-                server.ServerName = serverInfoJson[ServerNameNode]?.GetValue<string>() ?? GetDefaultServerNameCore(Path.GetFullPath(serverDirectory));
+                server.ServerName = serverInfoJson[ServerNameNode]?.GetValue<string>();
                 if (server.LoadServerCore(serverInfoJson))
                 {
                     LoadPersistentTags(server, serverInfoJson);
@@ -110,7 +110,7 @@ partial class Server
             try
             {
                 server._serverInfoJson = serverInfoJson;
-                server.ServerName = serverInfoJson[ServerNameNode]?.GetValue<string>() ?? GetDefaultServerNameCore(Path.GetFullPath(serverDirectory));
+                server.ServerName = serverInfoJson[ServerNameNode]?.GetValue<string>();
                 if (server.LoadServerCore(serverInfoJson))
                 {
                     LoadPersistentTags(server, serverInfoJson);

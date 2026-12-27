@@ -53,6 +53,28 @@ partial class Server
     }
 
     /// <summary>        
+    /// 讀取位於指定路徑內的伺服器，並傳回軟體ID
+    /// </summary>
+    /// <param name="serverDirectory">伺服器資料夾路徑</param>
+    /// <returns>指定的伺服器，若伺服器不存在則為 <see langword="null"/></returns>
+    /// <remarks>此方法適合用來在註冊伺服器軟體前確認伺服器的軟體類型</remarks>
+    public static string? GetSoftwareIdForServer(string serverDirectory)
+    {
+        string path = Path.Combine(serverDirectory, "./server_info.json");
+        if (!File.Exists(path))
+            return null;
+        try
+        {
+            using JsonPropertyFile serverInfoJson = new JsonPropertyFile(path, PropertyFileMode.Pure);
+            return serverInfoJson[ServerSoftwareNode]?.GetValue<string>();
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>        
     /// 載入位於指定路徑內的伺服器
     /// </summary>
     /// <param name="serverDirectory">伺服器資料夾路徑</param>
