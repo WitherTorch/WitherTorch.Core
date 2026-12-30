@@ -7,7 +7,7 @@ namespace WitherTorch.Core;
 /// <summary>
 /// 表示一種特定的安裝狀態，此類別為抽象類別
 /// </summary>
-public abstract class AbstractInstallStatus
+public abstract class InstallStatus
 {
     /// <summary>
     /// 當狀態物件的內容改變時觸發
@@ -26,7 +26,7 @@ public abstract class AbstractInstallStatus
 /// <summary>
 /// 通過其他子處理序進行安裝的狀態類別
 /// </summary>
-public class ProcessStatus : AbstractInstallStatus
+public class ProcessStatus : InstallStatus
 {
     /// <summary>
     /// 當接收到子處理序傳回的輸出訊息時觸發
@@ -74,7 +74,7 @@ public class ProcessStatus : AbstractInstallStatus
 /// <summary>
 /// 下載檔案的狀態類別
 /// </summary>
-public class DownloadStatus : AbstractInstallStatus
+public class DownloadStatus : InstallStatus
 {
     private double _percentage;
 
@@ -114,7 +114,7 @@ public class DownloadStatus : AbstractInstallStatus
 /// <summary>
 /// 解壓縮檔案的狀態類別
 /// </summary>
-public class DecompressionStatus : AbstractInstallStatus
+public class DecompressionStatus : InstallStatus
 {
     private double _percentage;
 
@@ -147,7 +147,7 @@ public class DecompressionStatus : AbstractInstallStatus
 /// <summary>
 /// 準備安裝時的狀態類別，此類別無法建立實例
 /// </summary>
-public sealed class PreparingInstallStatus : AbstractInstallStatus
+public sealed class PreparingInstallStatus : InstallStatus
 {
     /// <summary>
     /// <see cref="PreparingInstallStatus"/> 的唯一實例，用於指示"準備安裝"的狀態
@@ -160,7 +160,7 @@ public sealed class PreparingInstallStatus : AbstractInstallStatus
 /// <summary>
 /// 表示正在驗證檔案的狀態
 /// </summary>
-public sealed class ValidatingStatus : AbstractInstallStatus
+public sealed class ValidatingStatus : InstallStatus
 {
     /// <summary>
     /// 取得正在驗證的檔案名稱

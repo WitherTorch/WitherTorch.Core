@@ -96,7 +96,7 @@ public partial class InstallTask : IDisposable
     /// <summary>
     /// 取得目前的安裝狀態物件，此屬性有可能是 <see langword="null"/>
     /// </summary>
-    public AbstractInstallStatus Status => _status;
+    public InstallStatus Status => _status;
 
     private readonly Either<InstallTaskStart, ParameterizedInstallTaskStart> _installTaskStart;
     private readonly object? _installTaskStartState;
@@ -105,7 +105,7 @@ public partial class InstallTask : IDisposable
     private bool _stopped;
     private bool _disposed;
     private double _percentage;
-    private AbstractInstallStatus _status;
+    private InstallStatus _status;
 
     /// <summary>
     /// <see cref="InstallTask"/> 的建構子
@@ -161,7 +161,7 @@ public partial class InstallTask : IDisposable
     /// 更換安裝狀態物件，更換成功後將會觸發 <see cref="StatusChanged"/> 事件
     /// </summary>
     /// <param name="status">要替換的安裝狀態物件</param>
-    public void ChangeStatus(AbstractInstallStatus status)
+    public void ChangeStatus(InstallStatus status)
     {
         if (_status == status)
             return;
